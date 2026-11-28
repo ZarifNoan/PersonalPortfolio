@@ -6,7 +6,7 @@
   --glass: rgba(255,255,255,.07); --glass-strong: rgba(255,255,255,.12); --border: rgba(255,255,255,.14);
   --sw: #60a5fa; --viz: #f59e0b; --cert: #a78bfa;
   --glow-a: #3b2a7a; --glow-b: #0e4a5a;
-  --radius: 16px; --max: 1180px; --gutter: clamp(16px, 4vw, 40px);
+  --radius: 16px; --max: 1360px; --gutter: clamp(16px, 3vw, 32px);
   --font-head: 'Sora Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
   color-scheme: dark;
