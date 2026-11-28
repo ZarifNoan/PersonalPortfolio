@@ -4,7 +4,7 @@
 :root {
   --bg: #0b0b14; --text: #f5f5ff; --muted: #c4c6e0; --dim: #9a9dbd;
   --glass: rgba(255,255,255,.07); --glass-strong: rgba(255,255,255,.12); --border: rgba(255,255,255,.14);
-  --sw: #60a5fa; --viz: #f59e0b;
+  --sw: #60a5fa; --viz: #f59e0b; --cert: #a78bfa;
   --glow-a: #3b2a7a; --glow-b: #0e4a5a;
   --radius: 16px; --max: 1180px; --gutter: clamp(16px, 4vw, 40px);
   --font-head: 'Sora Variable', system-ui, sans-serif;
@@ -13,6 +13,7 @@
 }
 .page-software { --glow-a: #1d3b7a; --glow-b: #0e2a4a; }
 .page-viz { --glow-a: #6b3a0e; --glow-b: #3a250e; }
+.page-certificates { --glow-a: #43247a; --glow-b: #163b5a; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

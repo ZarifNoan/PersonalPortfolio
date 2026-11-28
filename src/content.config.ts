@@ -78,4 +78,21 @@ const visualization = defineCollection({
   }).superRefine(needImagesUnlessDraft),
 });
 
-export const collections = { software, visualization };
+const certificates = defineCollection({
+  loader: glob({ pattern: '*/index.yaml', base: './src/content/certificates' }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    category: z.enum(['skills', 'literacy']),
+    order: z.number().int(),
+    issuer: z.string(),
+    issued: z.string(),
+    credentialId: z.string().optional(),
+    credentialUrl: z.url().optional(),
+    skills: z.array(z.string()).min(1),
+    description: z.string().min(40),
+    image: z.object({ src: image(), alt: z.string().min(10) }),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { software, visualization, certificates };

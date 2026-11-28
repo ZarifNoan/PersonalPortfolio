@@ -1,11 +1,12 @@
 ---
 import { site } from '../data/site';
-interface Props { page: 'home' | 'software' | 'viz' | 'notfound'; sub?: boolean }
+interface Props { page: 'home' | 'software' | 'viz' | 'certificates' | 'notfound'; sub?: boolean }
 const { page, sub = false } = Astro.props;
 const links = [
   { key: 'home', href: '/', label: 'Home', sym: '' },
   { key: 'software', href: '/software', label: 'Software Development', sym: '</>' },
   { key: 'viz', href: '/3d', label: '3D Visualization', sym: '◇' },
+  { key: 'certificates', href: '/certificates', label: 'Certificates', sym: '✦' },
 ] as const;
 ---
 <header class="nav-wrap">

@@ -7,6 +7,8 @@ const BODY: [string, string][] = [
   ['/software', 'section[data-filter-item] .desc'],
   ['/3d', '.page-title p'],
   ['/3d', 'section[data-filter-item] .desc'],
+  ['/certificates', '.page-title p'],
+  ['/certificates', '[data-cert-card] .desc'],
   ['/software/fixer', '.about p'],
   ['/3d/moltech-johor-warehouse', '.about p'],
 ];

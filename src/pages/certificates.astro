@@ -1,0 +1,261 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import CertificateCard from '../components/CertificateCard.astro';
+import { visibleSorted } from '../lib/projects';
+
+const allCertificates = visibleSorted(await getCollection('certificates'));
+const skillsCertificates = allCertificates.filter((c) => c.data.category === 'skills');
+const literacyCertificates = allCertificates.filter((c) => c.data.category === 'literacy');
+
+const orderedForGallery = [...skillsCertificates, ...literacyCertificates];
+const galleryItems = await Promise.all(
+  orderedForGallery.map(async (c) => {
+    const full = await getImage({ src: c.data.image.src, format: 'webp', quality: 90 });
+    return { id: c.id.split('/')[0]!, src: full.src, alt: c.data.image.alt };
+  })
+);
+const indexById = new Map(galleryItems.map((item, idx) => [item.id, idx]));
+const srcById = new Map(galleryItems.map((item) => [item.id, item.src]));
+---
+<Layout
+  title="Certificates"
+  description="Technical & Practical Skills and Knowledge & Literacy certificates earned by Muhammad Zarif Nurhan Bin Mohd Arifin."
+  page="certificates"
+>
+  <div class="container" data-gallery={JSON.stringify(galleryItems.map(({ src, alt }) => ({ src, alt })))}>
+    <header class="page-title" data-reveal>
+      <h1><span class="sym" style="color:var(--cert)" aria-hidden="true">✦ </span>Certificates</h1>
+      <p class="justify">
+        Technical certifications and foundational digital literacy credentials across machine learning, data analytics,
+        cloud computing, cybersecurity, and artificial intelligence.
+      </p>
+    </header>
+
+    <div class="cert-tabs" data-cert-tabs>
+      <div
+        class="cert-tablist"
+        role="tablist"
+        aria-label="Certificate categories"
+        data-cert-tablist
+        {...({ focusgroup: 'tablist nomemory' } as any)}
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-skills"
+          data-cert-tab="skills"
+          aria-selected="true"
+          {...({ focusgroupstart: '' } as any)}
+        >
+          <span class="tab-label">Technical &amp; Practical Skills</span>
+          <span class="tab-count" aria-label={`${skillsCertificates.length} certificates`}>{skillsCertificates.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-literacy"
+          data-cert-tab="literacy"
+          aria-selected="false"
+        >
+          <span class="tab-label">Knowledge &amp; Literacy</span>
+          <span class="tab-count" aria-label={`${literacyCertificates.length} certificates`}>{literacyCertificates.length}</span>
+        </button>
+      </div>
+
+      <div class="cert-panels">
+        <div
+          id="panel-skills"
+          class="cert-panel"
+          role="tabpanel"
+          aria-labelledby="tab-skills"
+          data-cert-panel="skills"
+        >
+          <div class="cert-list">
+            {skillsCertificates.map((c, i) => {
+              const slug = c.id.split('/')[0]!;
+              return (
+                <CertificateCard
+                  id={slug}
+                  title={c.data.title}
+                  issuer={c.data.issuer}
+                  issued={c.data.issued}
+                  credentialId={c.data.credentialId}
+                  credentialUrl={c.data.credentialUrl}
+                  skills={c.data.skills}
+                  description={c.data.description}
+                  image={c.data.image}
+                  lightboxSrc={srcById.get(slug)!}
+                  lightboxIndex={indexById.get(slug)!}
+                  eager={i === 0}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        <div
+          id="panel-literacy"
+          class="cert-panel"
+          role="tabpanel"
+          aria-labelledby="tab-literacy"
+          data-cert-panel="literacy"
+          hidden="until-found"
+        >
+          <div class="cert-list">
+            {literacyCertificates.map((c) => {
+              const slug = c.id.split('/')[0]!;
+              return (
+                <CertificateCard
+                  id={slug}
+                  title={c.data.title}
+                  issuer={c.data.issuer}
+                  issued={c.data.issued}
+                  credentialId={c.data.credentialId}
+                  credentialUrl={c.data.credentialUrl}
+                  skills={c.data.skills}
+                  description={c.data.description}
+                  image={c.data.image}
+                  lightboxSrc={srcById.get(slug)!}
+                  lightboxIndex={indexById.get(slug)!}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .cert-tabs {
+    margin-bottom: clamp(48px, 7vw, 88px);
+  }
+  /* Square secondary navbar where the category pills live on /software and /3d, with a sliding highlight & underline. */
+  .cert-tablist {
+    --tab-index: 0;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 680px;
+    margin-bottom: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    backdrop-filter: blur(10px);
+    overflow-x: auto;
+  }
+  /* Sliding square indicator behind the selected tab, plus a bottom border for high-contrast/forced-colors visibility. */
+  .cert-tablist::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    background: linear-gradient(180deg, rgba(167, 139, 250, 0.22), rgba(167, 139, 250, 0.1));
+    border-block-end: 3px solid var(--cert);
+    border-radius: 0;
+    translate: calc(var(--tab-index, 0) * 100%) 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cert-tablist::before {
+      transition: translate 0.32s cubic-bezier(0.22, 1, 0.36, 1), inset 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @supports (position-anchor: --active-cert-tab) {
+    .cert-tablist [role='tab'][aria-selected='true'] {
+      anchor-name: --active-cert-tab;
+    }
+    .cert-tablist::before {
+      width: auto;
+      translate: none;
+      position-anchor: --active-cert-tab;
+      inset-block: anchor(self-start) anchor(self-end);
+      inset-inline: anchor(self-start) anchor(self-end);
+    }
+  }
+  .cert-tablist [role='tab'] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font: 700 0.95rem/1.25 var(--font-head);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .cert-tablist [role='tab']:last-child {
+    border-right: 0;
+  }
+  .cert-tablist [role='tab']:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .cert-tablist [role='tab'][aria-selected='true'] {
+    color: var(--text);
+  }
+  .cert-tablist [role='tab']:focus-visible {
+    outline: 2px solid var(--cert);
+    outline-offset: -2px;
+    border-radius: 0;
+  }
+  .tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding-inline: 7px;
+    font: 700 0.75rem/1 var(--font-head);
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .cert-tablist [role='tab'][aria-selected='true'] .tab-count {
+    color: #0b0b14;
+    background: var(--cert);
+    border-color: var(--cert);
+  }
+  /* Without JS, show both category panels stacked cleanly so every certificate remains readable. */
+  :global(html:not(.js)) .cert-panel[hidden] {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+  /* Keep styles on the inner .cert-list wrapper, never on the role="tabpanel" element itself (hidden="until-found"). */
+  .cert-panels {
+    display: grid;
+  }
+  .cert-panel {
+    grid-area: 1 / 1;
+  }
+  .cert-list {
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 599px) {
+    .cert-tablist [role='tab'] {
+      padding: 12px 12px;
+      font-size: 0.82rem;
+      gap: 6px;
+    }
+  }
+</style>
+
+<script>
+  import { initCertificateTabs } from '../scripts/certificates';
+  document.querySelectorAll<HTMLElement>('[data-cert-tabs]').forEach(initCertificateTabs);
+</script>

@@ -1,0 +1,17 @@
+title: "Cloud untuk Rakyat"
+category: literacy
+order: 2
+issuer: "Kementerian Digital · Rakyat Digital"
+issued: "22 Oct 2026"
+skills:
+  - Cloud Computing
+  - Cloud Services
+  - Digital Infrastructure
+  - Cloud Security
+description: >-
+  Understand core cloud computing concepts and service models, learn how cloud infrastructure powers
+  modern digital applications and everyday productivity tools, and apply safe, responsible practices
+  when using cloud technologies.
+image:
+  src: ../../../assets/images/certificates/cloud-untuk-rakyat.png
+  alt: "Ministry of Digital Malaysia certificate of completion for Cloud untuk Rakyat"

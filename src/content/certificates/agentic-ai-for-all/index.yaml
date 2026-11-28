@@ -1,0 +1,18 @@
+title: "Agentic AI for All"
+category: literacy
+order: 1
+issuer: "Kementerian Digital · Rakyat Digital"
+issued: "22 Oct 2026"
+skills:
+  - Agentic AI
+  - AI Agents
+  - Prompt Engineering
+  - Workflow Automation
+  - Responsible AI
+description: >-
+  Understand the shift from generative AI to autonomous agentic AI, learn how AI agents are architected
+  and operate behind the scenes, and apply prompt engineering, workflow automation, and responsible AI
+  practices to direct agentic AI effectively in real-world tools and daily workplace tasks.
+image:
+  src: ../../../assets/images/certificates/agentic-ai-for-all.png
+  alt: "Ministry of Digital Malaysia certificate of completion for Agentic AI for All"

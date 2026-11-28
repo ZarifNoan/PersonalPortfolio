@@ -4,6 +4,7 @@ const pages = [
   { path: '/', tab: 'Home' },
   { path: '/software', tab: 'Software Development' },
   { path: '/3d', tab: '3D Visualization' },
+  { path: '/certificates', tab: 'Certificates' },
 ];
 
 for (const p of pages) {

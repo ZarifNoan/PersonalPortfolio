@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-for (const [path, title] of [['/', 'Muhammad Zarif Nurhan Bin Mohd Arifin | Portfolio'], ['/software', 'Software Development | Muhammad Zarif Nurhan Bin Mohd Arifin'], ['/3d', '3D Visualization | Muhammad Zarif Nurhan Bin Mohd Arifin']]) {
+for (const [path, title] of [['/', 'Muhammad Zarif Nurhan Bin Mohd Arifin | Portfolio'], ['/software', 'Software Development | Muhammad Zarif Nurhan Bin Mohd Arifin'], ['/3d', '3D Visualization | Muhammad Zarif Nurhan Bin Mohd Arifin'], ['/certificates', 'Certificates | Muhammad Zarif Nurhan Bin Mohd Arifin']]) {
   test(`${path} meta`, async ({ page, request }) => {
     await page.goto(path);
     await expect(page).toHaveTitle(title);

@@ -1,0 +1,227 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  id: string;
+  title: string;
+  issuer: string;
+  issued: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  skills: string[];
+  description: string;
+  image: { src: ImageMetadata; alt: string };
+  lightboxSrc: string;
+  lightboxIndex: number;
+  eager?: boolean;
+}
+
+const {
+  id,
+  title,
+  issuer,
+  issued,
+  credentialId,
+  credentialUrl,
+  skills,
+  description,
+  image,
+  lightboxSrc,
+  lightboxIndex,
+  eager = false,
+} = Astro.props;
+
+const sizes = '(max-width: 899px) calc(100vw - 32px), 460px';
+---
+<article id={id} class="cert-card" data-cert-card aria-labelledby={`${id}-title`}>
+  <a
+    class="media"
+    href={lightboxSrc}
+    data-open-lightbox
+    data-index={lightboxIndex}
+    aria-label={`View full certificate for ${title}`}
+  >
+    <span class="frame">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        widths={[480, 800, 1200].filter((w) => w <= image.src.width)}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+      />
+    </span>
+  </a>
+
+  <div class="details">
+    <div class="head-row">
+      <h2 id={`${id}-title`}>{title}</h2>
+      <span class="issued">{issued}</span>
+    </div>
+
+    <p class="issuer">{issuer}</p>
+
+    {credentialUrl && (
+      <div class="cred-row">
+        <a
+          class="credential"
+          href={credentialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Show credential for ${title}${credentialId ? ` (${credentialId})` : ''} (opens in a new tab)`}
+        >
+          <span>Show credential{credentialId ? ` · ${credentialId}` : ''}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    )}
+
+    <div class="skills-block">
+      <span class="skills-label">Skills obtained</span>
+      <ul class="skills" aria-label={`Skills obtained from ${title}`}>
+        {skills.map((skill) => <li class="chip">{skill}</li>)}
+      </ul>
+    </div>
+
+    <p class="desc justify">{description}</p>
+  </div>
+</article>
+
+<style>
+  .cert-card {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) 1.15fr;
+    gap: clamp(24px, 3.5vw, 44px);
+    align-items: start;
+    padding-block: clamp(32px, 5vw, 52px);
+    border-top: 1px solid var(--border);
+  }
+  .cert-card:first-child {
+    border-top: 0;
+  }
+  .media {
+    display: block;
+    min-width: 0;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--border), 0 12px 28px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    background: #05050b;
+  }
+  .frame {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #ffffff;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .media {
+      transition: translate 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cert-card:hover .media {
+      translate: 0 -4px;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--cert) 55%, var(--border)), 0 18px 36px rgba(0, 0, 0, 0.5);
+    }
+  }
+  .details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .head-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .issued {
+    flex-shrink: 0;
+    margin-left: auto;
+    text-align: right;
+    white-space: nowrap;
+    font: 600 0.88rem/1.3 var(--font-head);
+    color: var(--cert);
+    letter-spacing: 0.02em;
+  }
+  .issuer {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cred-row {
+    margin-top: 12px;
+  }
+  .credential {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--text);
+    background: color-mix(in srgb, var(--cert) 14%, var(--glass));
+    border: 1px solid color-mix(in srgb, var(--cert) 50%, var(--border));
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .credential:hover {
+    background: color-mix(in srgb, var(--cert) 26%, var(--glass));
+    border-color: var(--cert);
+  }
+  .skills-block {
+    margin-top: 16px;
+  }
+  .skills-label {
+    display: block;
+    margin-bottom: 8px;
+    font: 700 0.76rem/1 var(--font-head);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+  }
+  .skills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+  .chip {
+    padding: 4px 11px;
+    font-size: 0.8rem;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    backdrop-filter: blur(8px);
+  }
+  .desc {
+    color: var(--muted);
+    margin: 16px 0 0;
+  }
+  @media (max-width: 899px) {
+    .cert-card {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 540px) {
+    .head-row {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+  }
+</style>

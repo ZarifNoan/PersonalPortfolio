@@ -1,0 +1,25 @@
+title: "Foundations: Data, Data, Everywhere"
+category: skills
+order: 2
+issuer: "Google (Coursera)"
+issued: "25 Nov 2026"
+credentialId: "WIFB2B2RJ99F"
+credentialUrl: "https://coursera.org/share/179c8934e1789fbc7f4760bf53cf4d58"
+skills:
+  - Data Analytics
+  - Analytical Thinking
+  - Data-Driven Decision-Making
+  - SQL
+  - Spreadsheets
+  - Tableau
+  - Data Visualization
+  - Data Ethics
+  - Data Cleansing
+description: >-
+  Foundational course of the Google Data Analytics Professional Certificate exploring the data ecosystem,
+  the six phases of the data analysis life cycle, and data-driven decision-making. Covers core analytical
+  thinking skills alongside practical workflows using spreadsheets, SQL query languages, and data
+  visualization tools.
+image:
+  src: ../../../assets/images/certificates/foundations-data-everywhere.png
+  alt: "Coursera course certificate for Foundations: Data, Data, Everywhere authorized by Google"

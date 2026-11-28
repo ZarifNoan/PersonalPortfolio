@@ -10,6 +10,7 @@ import Layout from '../layouts/Layout.astro';
       <li><a class="glass" href="/">Home</a></li>
       <li><a class="glass sw" href="/software"><span class="sym" aria-hidden="true">&lt;/&gt; </span>Software Development</a></li>
       <li><a class="glass viz" href="/3d"><span class="sym" aria-hidden="true">◇ </span>3D Visualization</a></li>
+      <li><a class="glass cert" href="/certificates"><span class="sym" aria-hidden="true">✦ </span>Certificates</a></li>
     </ul>
   </div>
 </Layout>
@@ -21,5 +22,5 @@ import Layout from '../layouts/Layout.astro';
   .links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; }
   .links a { display: inline-block; padding: 10px 20px; text-decoration: none; font-weight: 600; }
   .links a:hover { background: var(--glass-strong); }
-  .sw .sym { color: var(--sw); } .viz .sym { color: var(--viz); }
+  .sw .sym { color: var(--sw); } .viz .sym { color: var(--viz); } .cert .sym { color: var(--cert); }
 </style>

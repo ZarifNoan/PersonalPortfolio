@@ -1,0 +1,17 @@
+title: "Generative AI"
+category: literacy
+order: 3
+issuer: "Kementerian Digital · Rakyat Digital"
+issued: "22 Oct 2026"
+skills:
+  - Generative AI
+  - Prompting Techniques
+  - AI Productivity Tools
+  - AI Awareness
+description: >-
+  Part of the Intel Digital Readiness programs on Rakyat Digital. Understand what Generative AI is and
+  how it creates content, learn to apply effective prompting techniques across popular Generative AI
+  tools, and recognize the opportunities, challenges, and real-world impact of generative models.
+image:
+  src: ../../../assets/images/certificates/generative-ai.png
+  alt: "Ministry of Digital Malaysia certificate of completion for Introduction to Generative AI"

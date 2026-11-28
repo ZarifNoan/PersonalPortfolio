@@ -1,0 +1,18 @@
+title: "CyberSAFE untuk Rakyat"
+category: literacy
+order: 4
+issuer: "Kementerian Digital · Rakyat Digital"
+issued: "22 Oct 2026"
+skills:
+  - Cybersecurity Awareness
+  - Threat Identification
+  - Cyber Hygiene
+  - Risk Management
+  - Incident Response
+description: >-
+  Understand the importance of protecting personal data and digital assets, apply cyber hygiene and safe
+  online practices in daily digital activities, and learn how to identify threats, recognize scams, and
+  respond appropriately to cyber security incidents.
+image:
+  src: ../../../assets/images/certificates/cybersafe-untuk-rakyat.png
+  alt: "Ministry of Digital Malaysia certificate of completion for CyberSAFE untuk Rakyat"

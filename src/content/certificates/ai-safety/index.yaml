@@ -1,0 +1,18 @@
+title: "AI Safety"
+category: literacy
+order: 5
+issuer: "Kementerian Digital · Rakyat Digital"
+issued: "21 Oct 2026"
+skills:
+  - AI Safety
+  - AI Ethics
+  - Deepfake Detection
+  - Risk Mitigation
+  - Responsible AI
+description: >-
+  Understand the ethical and societal risks of artificial intelligence, learn to detect AI-driven threats
+  such as deepfakes, misinformation, and synthetic media, and apply best practices to mitigate risks and
+  promote safe, responsible AI adoption.
+image:
+  src: ../../../assets/images/certificates/ai-safety.png
+  alt: "Ministry of Digital Malaysia certificate of completion for AI Safety"
