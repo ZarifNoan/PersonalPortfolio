@@ -1,22 +1,28 @@
 import { test, expect } from '@playwright/test';
 
-test('certificates page has square category navbar with Technical & Practical Skills on the left and Knowledge & Literacy on the right', async ({ page }) => {
+test('certificates page has full-width category navbar with rounded highlight, no outer border, no counts, and Technical & Practical Skills on the left', async ({ page }) => {
   await page.goto('/certificates');
   const tablist = page.getByRole('tablist', { name: 'Certificate categories' });
   await expect(tablist).toBeVisible();
 
   const tabs = tablist.getByRole('tab');
   await expect(tabs).toHaveCount(2);
-  await expect(tabs.nth(0)).toContainText('Technical & Practical Skills');
-  await expect(tabs.nth(1)).toContainText('Knowledge & Literacy');
+  await expect(tabs.nth(0)).toHaveText('Technical & Practical Skills');
+  await expect(tabs.nth(1)).toHaveText('Knowledge & Literacy');
   await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'false');
 
-  // Verify the sub-navbar and tabs are square (border-radius: 0px) and skills is on the left
-  const [box0, box1] = [(await tabs.nth(0).boundingBox())!, (await tabs.nth(1).boundingBox())!];
+  // Verify skills is on the left, the tablist spans the full container width, has no outer border, and uses rounded corners (not pill 999px)
+  const [box0, box1, listBox, panelBox] = [
+    (await tabs.nth(0).boundingBox())!,
+    (await tabs.nth(1).boundingBox())!,
+    (await tablist.boundingBox())!,
+    (await page.locator('.cert-panels').boundingBox())!,
+  ];
   expect(box0.x).toBeLessThan(box1.x);
-  expect(await tablist.evaluate((el) => getComputedStyle(el).borderRadius)).toBe('0px');
-  expect(await tabs.nth(0).evaluate((el) => getComputedStyle(el).borderRadius)).toBe('0px');
+  expect(Math.abs(listBox.width - panelBox.width)).toBeLessThanOrEqual(2);
+  expect(await tablist.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
+  expect(await tabs.nth(0).evaluate((el) => getComputedStyle(el).borderRadius)).toBe('12px');
 });
 
 test('Technical & Practical Skills lists 3 Coursera certificates from newest to oldest (3 -> 1) with credential links', async ({ page }) => {

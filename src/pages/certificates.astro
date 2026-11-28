@@ -50,7 +50,6 @@ const srcById = new Map(galleryItems.map((item) => [item.id, item.src]));
           {...({ focusgroupstart: '' } as any)}
         >
           <span class="tab-label">Technical &amp; Practical Skills</span>
-          <span class="tab-count" aria-label={`${skillsCertificates.length} certificates`}>{skillsCertificates.length}</span>
         </button>
         <button
           type="button"
@@ -60,7 +59,6 @@ const srcById = new Map(galleryItems.map((item) => [item.id, item.src]));
           aria-selected="false"
         >
           <span class="tab-label">Knowledge &amp; Literacy</span>
-          <span class="tab-count" aria-label={`${literacyCertificates.length} certificates`}>{literacyCertificates.length}</span>
         </button>
       </div>
 
@@ -133,22 +131,21 @@ const srcById = new Map(galleryItems.map((item) => [item.id, item.src]));
   .cert-tabs {
     margin-bottom: clamp(48px, 7vw, 88px);
   }
-  /* Square secondary navbar where the category pills live on /software and /3d, with a sliding highlight & underline. */
+  /* Secondary navbar where the category pills live on /software and /3d: full width, no outer border, with a rounded-corner moving highlight rectangle. */
   .cert-tablist {
     --tab-index: 0;
     position: relative;
     isolation: isolate;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    max-width: 680px;
+    width: 100%;
     margin-bottom: 24px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    border-radius: 0;
-    backdrop-filter: blur(10px);
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
     overflow-x: auto;
   }
-  /* Sliding square indicator behind the selected tab, plus a bottom border for high-contrast/forced-colors visibility. */
+  /* Sliding rounded-corner highlight rectangle behind the selected tab. */
   .cert-tablist::before {
     content: '';
     position: absolute;
@@ -157,9 +154,9 @@ const srcById = new Map(galleryItems.map((item) => [item.id, item.src]));
     bottom: 0;
     left: 0;
     width: 50%;
-    background: linear-gradient(180deg, rgba(167, 139, 250, 0.22), rgba(167, 139, 250, 0.1));
-    border-block-end: 3px solid var(--cert);
-    border-radius: 0;
+    background: var(--glass-strong);
+    border: 1px solid color-mix(in srgb, var(--cert) 45%, var(--border));
+    border-radius: 12px;
     translate: calc(var(--tab-index, 0) * 100%) 0;
     pointer-events: none;
   }
@@ -185,24 +182,18 @@ const srcById = new Map(galleryItems.map((item) => [item.id, item.src]));
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
     padding: 14px 20px;
     border: 0;
-    border-right: 1px solid var(--border);
-    border-radius: 0;
+    border-radius: 12px;
     background: transparent;
     color: var(--muted);
     font: 700 0.95rem/1.25 var(--font-head);
     cursor: pointer;
     white-space: nowrap;
-    transition: color 0.2s ease, background 0.2s ease;
-  }
-  .cert-tablist [role='tab']:last-child {
-    border-right: 0;
+    transition: color 0.2s ease;
   }
   .cert-tablist [role='tab']:hover {
     color: var(--text);
-    background: rgba(255, 255, 255, 0.03);
   }
   .cert-tablist [role='tab'][aria-selected='true'] {
     color: var(--text);
@@ -210,26 +201,7 @@ const srcById = new Map(galleryItems.map((item) => [item.id, item.src]));
   .cert-tablist [role='tab']:focus-visible {
     outline: 2px solid var(--cert);
     outline-offset: -2px;
-    border-radius: 0;
-  }
-  .tab-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 24px;
-    height: 22px;
-    padding-inline: 7px;
-    font: 700 0.75rem/1 var(--font-head);
-    color: var(--muted);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--border);
-    border-radius: 0;
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-  }
-  .cert-tablist [role='tab'][aria-selected='true'] .tab-count {
-    color: #0b0b14;
-    background: var(--cert);
-    border-color: var(--cert);
+    border-radius: 12px;
   }
   /* Without JS, show both category panels stacked cleanly so every certificate remains readable. */
   :global(html:not(.js)) .cert-panel[hidden] {
