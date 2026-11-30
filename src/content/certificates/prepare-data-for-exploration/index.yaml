@@ -1,0 +1,26 @@
+title: "Prepare Data for Exploration"
+category: skills
+order: 1
+issuer: "Google (Coursera)"
+issued: "Nov 2026"
+credentialId: "TCLMKABL7RNB"
+credentialUrl: "https://www.coursera.org/account/accomplishments/verify/TCLMKABL7RNB"
+skills:
+  - Data Collection
+  - Data Quality
+  - Databases
+  - SQL
+  - Data Manipulation
+  - Data Ethics
+  - Data Access
+  - Data Security
+  - Unstructured Data
+  - File Management
+description: >-
+  Third course of the Google Data Analytics Professional Certificate focusing on data collection,
+  structured and unstructured data formats, identifying data bias, and applying data ethics and privacy
+  standards. Covers practical database and spreadsheet workflows using SQL to extract, filter, sort,
+  organize, and secure data for exploration.
+image:
+  src: ../../../assets/images/certificates/prepare-data-for-exploration.png
+  alt: "Coursera course certificate for Prepare Data for Exploration authorized by Google"

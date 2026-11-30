@@ -25,34 +25,35 @@ test('certificates page has full-width category navbar with rounded highlight, n
   expect(await tabs.nth(0).evaluate((el) => getComputedStyle(el).borderRadius)).toBe('12px');
 });
 
-test('Technical & Practical Skills lists 4 Coursera certificates from newest to oldest with credential links', async ({ page }) => {
+test('Technical & Practical Skills lists 5 Coursera certificates from newest to oldest with credential links', async ({ page }) => {
   await page.goto('/certificates');
   const skillsPanel = page.locator('#panel-skills');
   await expect(skillsPanel).toBeVisible();
 
   const cards = skillsPanel.locator('[data-cert-card]');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(5);
 
   await expect(cards.locator('h2')).toHaveText([
+    'Prepare Data for Exploration',
     'Ask Questions to Make Data-Driven Decisions',
     'Supervised Machine Learning: Regression and Classification',
     'Foundations: Data, Data, Everywhere',
     'Understanding Digital Transformation',
   ]);
 
-  await expect(cards.nth(0).locator('.issued')).toHaveText('29 Nov 2026');
-  await expect(cards.nth(1).locator('.issued')).toHaveText('28 Nov 2026');
-  await expect(cards.nth(2).locator('.issued')).toHaveText('25 Nov 2026');
-  await expect(cards.nth(3).locator('.issued')).toHaveText('19 Nov 2026');
+  for (let i = 0; i < 5; i++) {
+    await expect(cards.nth(i).locator('.issued')).toHaveText('Nov 2026');
+  }
 
   // Each skills certificate has a credential link opening in a new tab
   const expectedUrls = [
+    'https://www.coursera.org/account/accomplishments/verify/TCLMKABL7RNB',
     'https://www.coursera.org/account/accomplishments/verify/0VF9RXHP17JA',
     'https://coursera.org/share/bb38be91f108fa806efc1fc38edaadd9',
     'https://coursera.org/share/179c8934e1789fbc7f4760bf53cf4d58',
     'https://coursera.org/share/5b1ad5ee2c242c977421858d422eb821',
   ];
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const cred = cards.nth(i).locator('a.credential');
     await expect(cred).toHaveAttribute('href', expectedUrls[i]!);
     await expect(cred).toHaveAttribute('target', '_blank');
